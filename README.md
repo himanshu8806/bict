@@ -71,3 +71,35 @@ Yes, you can!
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+
+## Updating `bun.lockb` for Railway deployments
+
+If your Railway build fails with `error: lockfile had changes, but lockfile is frozen`, update and commit `bun.lockb` locally and push before redeploying.
+
+Use one of these methods locally:
+
+- If you have bun installed:
+
+```powershell
+bun install
+git add bun.lockb
+git commit -m "chore: update bun.lockb"
+git push
+```
+
+- If you don't have bun but have Docker, run the helper script included in `scripts/`:
+
+PowerShell:
+
+```powershell
+.	\scripts\update-bun-lockfile.ps1
+```
+
+Bash:
+
+```bash
+./scripts/update-bun-lockfile.sh
+```
+
+- Alternative: configure Railway to use npm (set Install Command to `npm ci` and Build Command to `npm run build`) so bun isn't used during the build.
+

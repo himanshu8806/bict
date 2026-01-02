@@ -118,7 +118,7 @@ const GrandOpening = ({ onComplete }: GrandOpeningProps) => {
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.6, type: "spring", stiffness: 100 }}
             >
-              Aditi
+              Aditi ❤️
             </motion.h2>
 
             <motion.div
