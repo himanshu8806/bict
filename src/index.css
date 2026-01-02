@@ -1,0 +1,335 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+/* Romantic Birthday Design System */
+
+@layer base {
+  :root {
+    /* Light pastel palette: off-white, sky blue, baby pink */
+    --background: 210 25% 98%;
+    --foreground: 220 12% 18%;
+
+    --card: 210 20% 99%;
+    --card-foreground: 220 12% 18%;
+
+    --popover: 210 25% 98%;
+    --popover-foreground: 220 12% 18%;
+
+    /* Sky blue primary */
+    --primary: 203 80% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 203 80% 68%;
+
+    /* Soft baby pink secondary */
+    --secondary: 340 60% 96%;
+    --secondary-foreground: 340 40% 28%;
+
+    /* Muted soft tones */
+    --muted: 210 30% 96%;
+    --muted-foreground: 220 10% 45%;
+
+    /* Gentle accent (soft teal) */
+    --accent: 195 60% 62%;
+    --accent-foreground: 195 80% 14%;
+    --accent-glow: 195 60% 72%;
+
+    --destructive: 10 90% 70%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 20% 93%;
+    --input: 210 20% 93%;
+    --ring: 203 80% 55%;
+
+    --radius: 0.75rem;
+
+    /* Pastel custom colors */
+    --rose-deep: 340 50% 68%;
+    --rose-light: 340 60% 96%;
+    --blush: 340 50% 96%;
+    --gold: 45 60% 85%;
+    --gold-light: 45 50% 90%;
+    --cream: 40 30% 98%;
+    --heart-red: 340 70% 60%;
+
+    /* Gradients */
+    --gradient-romantic: linear-gradient(135deg, hsl(203 60% 82%), hsl(340 60% 96%), hsl(210 25% 98%));
+    --gradient-blush: linear-gradient(180deg, hsl(210 25% 98%), hsl(340 60% 96%));
+    --gradient-gold: linear-gradient(135deg, hsl(203 60% 60%), hsl(195 60% 70%));
+    --gradient-dreamy: radial-gradient(ellipse at center, hsl(210 25% 98%) 0%, hsl(340 60% 96%) 50%, hsl(203 60% 82%) 100%);
+    --gradient-night: linear-gradient(180deg, hsl(220 30% 10%) 0%, hsl(215 25% 14%) 50%, hsl(210 20% 18%) 100%);
+
+    /* Softer shadows */
+    --shadow-romantic: 0 10px 40px -10px hsl(210 80% 60% / 0.08);
+    --shadow-gold: 0 5px 25px -5px hsl(195 60% 62% / 0.08);
+    --shadow-glow: 0 0 60px hsl(203 80% 68% / 0.08);
+    --shadow-heart: 0 0 30px hsla(340, 50%, 68%, 0.12);
+
+    /* Animations */
+    --transition-romantic: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 210 20% 98%;
+    --sidebar-foreground: 220 12% 18%;
+    --sidebar-primary: 210 20% 94%;
+    --sidebar-primary-foreground: 220 12% 18%;
+    --sidebar-accent: 210 18% 96%;
+    --sidebar-accent-foreground: 220 12% 18%;
+    --sidebar-border: 210 18% 92%;
+    --sidebar-ring: 203 80% 55%;
+  }
+
+  .dark {
+    /* Dark mode: muted navy with pastel highlights */
+    --background: 220 30% 8%;
+    --foreground: 210 10% 92%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 210 10% 92%;
+
+    --popover: 220 25% 12%;
+    --popover-foreground: 210 10% 92%;
+
+    --primary: 203 80% 62%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 203 80% 72%;
+
+    --secondary: 340 50% 30%;
+    --secondary-foreground: 210 10% 92%;
+
+    --muted: 220 25% 15%;
+    --muted-foreground: 210 10% 92%;
+
+    --accent: 195 60% 60%;
+    --accent-foreground: 195 80% 95%;
+    --accent-glow: 195 60% 70%;
+
+    --border: 220 25% 18%;
+    --input: 220 25% 18%;
+    --ring: 203 80% 62%;
+
+    --rose-deep: 340 50% 56%;
+    --rose-light: 340 50% 40%;
+    --blush: 340 45% 30%;
+    --gold: 45 50% 30%;
+    --gold-light: 45 40% 40%;
+    --cream: 220 20% 12%;
+    --heart-red: 340 60% 54%;
+
+    --gradient-romantic: linear-gradient(135deg, hsl(203 60% 40%), hsl(340 50% 30%), hsl(210 20% 12%));
+    --gradient-blush: linear-gradient(180deg, hsl(220 22% 12%), hsl(340 50% 30%));
+    --gradient-gold: linear-gradient(135deg, hsl(203 60% 62%), hsl(195 60% 70%));
+    --gradient-dreamy: radial-gradient(ellipse at center, hsl(220 22% 12%) 0%, hsl(215 20% 14%) 50%, hsl(210 18% 18%) 100%);
+    --gradient-night: linear-gradient(180deg, hsl(220 30% 8%) 0%, hsl(215 25% 12%) 50%, hsl(210 20% 15%) 100%);
+
+    --sidebar-background: 220 22% 10%;
+    --sidebar-foreground: 210 10% 92%;
+    --sidebar-primary: 210 25% 18%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 18% 12%;
+    --sidebar-accent-foreground: 210 10% 92%;
+    --sidebar-border: 210 18% 12%;
+    --sidebar-ring: 203 80% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Great Vibes', cursive;
+  }
+
+  .font-script {
+    font-family: 'Great Vibes', cursive;
+  }
+
+  .font-elegant {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .font-body {
+    font-family: 'Montserrat', sans-serif;
+  }
+}
+
+@layer components {
+  .romantic-gradient {
+    background: var(--gradient-romantic);
+  }
+
+  .blush-gradient {
+    background: var(--gradient-blush);
+  }
+
+  .night-gradient {
+    background: var(--gradient-night);
+  }
+
+  .dreamy-gradient {
+    background: var(--gradient-dreamy);
+  }
+
+  .gold-text {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .romantic-shadow {
+    box-shadow: var(--shadow-romantic);
+  }
+
+  .glow-shadow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .heart-glow {
+    box-shadow: var(--shadow-heart);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 30px hsl(350 80% 60% / 0.5), 0 0 60px hsl(350 80% 60% / 0.3);
+  }
+
+  .gold-glow {
+    text-shadow: 0 0 20px hsl(43 80% 55% / 0.6), 0 0 40px hsl(43 80% 55% / 0.3);
+  }
+}
+
+@layer utilities {
+  /* Floating hearts animation */
+  @keyframes float-heart {
+    0%, 100% {
+      transform: translateY(0) rotate(-5deg) scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: translateY(-20px) rotate(5deg) scale(1.1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes pulse-love {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% center;
+    }
+    100% {
+      background-position: 200% center;
+    }
+  }
+
+  @keyframes fade-up {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float-slow {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-15px);
+    }
+  }
+
+  @keyframes sparkle {
+    0%, 100% {
+      opacity: 0;
+      transform: scale(0);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes candle-flicker {
+    0%, 100% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scaleY(0.95);
+    }
+  }
+
+  @keyframes rise-up {
+    0% {
+      opacity: 0;
+      transform: translateY(100px) scale(0.8);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .animate-float-heart {
+    animation: float-heart 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-love {
+    animation: pulse-love 2s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 1s ease-out forwards;
+  }
+
+  .animate-float-slow {
+    animation: float-slow 4s ease-in-out infinite;
+  }
+
+  .animate-sparkle {
+    animation: sparkle 2s ease-in-out infinite;
+  }
+
+  .animate-candle {
+    animation: candle-flicker 0.5s ease-in-out infinite;
+  }
+
+  .animate-rise {
+    animation: rise-up 1s ease-out forwards;
+  }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .delay-700 { animation-delay: 700ms; }
+  .delay-1000 { animation-delay: 1000ms; }
+}
